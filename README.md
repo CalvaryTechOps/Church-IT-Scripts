@@ -14,6 +14,7 @@ Each folder holds the scripts for one platform:
 
 | Script | What it does |
 | --- | --- |
+| [Entra/Set-EntraJobTitles.ps1](Entra/Set-EntraJobTitles.ps1) | Sets users' job titles in Entra ID from a CSV file |
 | [Entra/Set-EntraManagers.ps1](Entra/Set-EntraManagers.ps1) | Sets users' managers in Entra ID from a CSV file |
 
 ## Before you run a script
@@ -43,6 +44,25 @@ Then preview, and apply when the preview looks right:
 ```powershell
 ./Entra/Set-EntraManagers.ps1 -CsvPath ./ManagerChanges.csv          # preview only
 ./Entra/Set-EntraManagers.ps1 -CsvPath ./ManagerChanges.csv -Apply   # make the changes
+```
+
+## Example: set job titles from a CSV
+
+Make a CSV with these columns:
+
+```csv
+UserName,UserUPN,JobTitle
+Jane Doe,jane.doe@example.org,Office Manager
+Alex Lee,alex.lee@example.org,Youth Pastor
+```
+
+To build this CSV from an HR export and a list of your Entra users, see the sample AI prompt in the script's comments.
+
+Then preview, and apply when the preview looks right:
+
+```powershell
+./Entra/Set-EntraJobTitles.ps1 -CsvPath ./JobTitles.csv          # preview only
+./Entra/Set-EntraJobTitles.ps1 -CsvPath ./JobTitles.csv -Apply   # make the changes
 ```
 
 ## No warranty
