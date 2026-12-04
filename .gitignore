@@ -1,0 +1,8 @@
+# Input CSVs and run logs hold real names and emails: never commit them
+*.csv
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
